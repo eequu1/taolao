@@ -1,13 +1,13 @@
 <%# A 1–5 tap scale. Locals: f (form builder), field, question, low, high %>
 <fieldset class="rating-scale mb-4">
-  <legend class="fs-5"><%= question %></legend>
-  <div class="btn-group w-100" role="group">
+  <legend><%= question %></legend>
+  <div class="rating-options" role="group">
     <% (1..5).each do |value| %>
       <%= f.radio_button field, value, class: "btn-check", id: "#{field}_#{value}" %>
-      <%= f.label field, value.to_s, value: value, for: "#{field}_#{value}", class: "btn btn-outline-warning" %>
+      <%= f.label field, value.to_s, value: value, for: "#{field}_#{value}", class: "rating-option" %>
     <% end %>
   </div>
-  <div class="d-flex justify-content-between small text-muted mt-1">
+  <div class="rating-ends">
     <span><%= low %></span>
     <span><%= high %></span>
   </div>

@@ -4,16 +4,18 @@
   <% phrases = place.place_phrases.to_a %>
   <% if phrases.any? %>
     <% phrases.group_by(&:stage).each do |stage, stage_phrases| %>
-      <h5 class="phrase-stage"><%= PlacePhrase::STAGE_LABELS[stage] %></h5>
-      <%= render partial: "places/phrase_card", collection: stage_phrases, as: :phrase, locals: { place: place } %>
+      <div class="phrase-stage-group fade-up">
+        <h5 class="phrase-stage"><span class="stage-dot" aria-hidden="true"></span><%= PlacePhrase::STAGE_LABELS[stage] %></h5>
+        <%= render partial: "places/phrase_card", collection: stage_phrases, as: :phrase, locals: { place: place } %>
+      </div>
     <% end %>
   <% elsif generating %>
     <%# Same as the review page's "Finding common phrases…" placeholder %>
-    <p class="text-muted phrases-generating" role="status">
+    <p class="text-muted phrases-generating loading-card" role="status">
       <i class="fa-solid fa-spinner fa-spin"></i> Generating phrases…
     </p>
   <% else %>
-    <p class="text-muted">
+    <p class="text-muted loading-card">
       We couldn't get phrases for this place right now. <%= link_to "Try again", place_path(place) %>.
     </p>
   <% end %>

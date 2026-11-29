@@ -1,0 +1,140 @@
+// Devise pages: a single centred card
+
+.auth-page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: calc(100dvh - #{$navbar-height});
+  padding: 3rem 1rem;
+  background:
+    radial-gradient(circle at 10% 10%, rgba($orange, 0.25), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba($navy, 0.12), transparent 45%);
+
+  @media (min-height: 760px) {
+    align-items: center;
+    padding-bottom: 6rem;
+  }
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.25rem 1.75rem 1.75rem;
+  background: white;
+  border-radius: 28px;
+  border: 1px solid rgba($navy, 0.06);
+  box-shadow: 0 24px 60px rgba($navy-dark, 0.12);
+
+  .auth-logo {
+    display: block;
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    margin: 0 auto 0.75rem;
+  }
+
+  .auth-title {
+    text-align: center;
+    font-size: 1.7rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .auth-subtitle {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba($navy, 0.08);
+    font-size: 1.1rem;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+    color: $navy-dark;
+  }
+
+  .form-control {
+    border-radius: 14px;
+  }
+
+  .form-text {
+    font-size: 0.8rem;
+  }
+
+  .form-check-input {
+    border-color: rgba($navy, 0.3);
+  }
+
+  .form-actions {
+    margin-top: 1.5rem;
+
+    .btn {
+      padding: 0.8rem;
+    }
+  }
+
+  .auth-danger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: $muted-text;
+
+    form {
+      margin: 0;
+    }
+
+    .btn {
+      border-radius: 50rem;
+      font-weight: 600;
+    }
+  }
+
+  .auth-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  #error_explanation {
+    margin-bottom: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 14px;
+    background: rgba($red, 0.07);
+    color: darken($red, 15%);
+
+    h2 {
+      font-size: 0.95rem;
+      color: inherit;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.auth-links {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba($navy, 0.08);
+  text-align: center;
+  font-size: 0.92rem;
+
+  p {
+    margin-bottom: 0.4rem;
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

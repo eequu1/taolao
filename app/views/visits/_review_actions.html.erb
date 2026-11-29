@@ -1,7 +1,7 @@
 <%# Bottom of the review page. Locals: visit %>
-<section id="review-actions" class="mb-5">
+<section id="review-actions" class="sticky-cta review-actions">
   <% if visit.reviewed? %>
-    <p class="text-center fs-5 mb-3">
+    <p class="review-saved">
       <i class="fa-solid fa-circle-check text-warning"></i> Visit saved: +<%= visit.experience_awarded %> XP
     </p>
     <%= link_to "Back to #{visit.place.name}", place_path(visit.place), class: "btn btn-warning btn-lg w-100" %>

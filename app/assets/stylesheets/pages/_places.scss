@@ -1,124 +1,151 @@
-.orange-session {
+// places#index: search + filters on an orange header, the map card, then the list
 
- .search-bar, .places-container {
-   width: 100%;
-   margin: 1rem auto;
- }
+.places-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(white, 0.28), transparent 45%),
+    radial-gradient(circle at 90% 100%, rgba($yellow, 0.7), transparent 50%),
+    $orange;
+  padding: 1.75rem 1rem 5.5rem;
+  border-radius: 0 0 32px 32px;
 
- .search-bar {
-   display: flex;
-   justify-content: center;
+  .search-bar {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.1rem;
 
-   .group {
-     display: flex;
-     align-items: center;
-     position: relative;
-     width: 100%;
-     max-width: 480px;
-     line-height: 28px;
+    .group {
+      display: flex;
+      align-items: center;
+      position: relative;
+      width: 100%;
+      max-width: 560px;
 
-     .icon {
-       position: absolute;
-       left: 1rem;
-       fill: #9e9ea7;
-       width: 1rem;
-       height: 1rem;
-       pointer-events: none;
-       transition: fill 0.2s ease;
-     }
+      .icon {
+        position: absolute;
+        left: 1.15rem;
+        fill: $muted-text;
+        width: 1.1rem;
+        height: 1.1rem;
+        pointer-events: none;
+        transition: fill 0.2s ease;
+      }
 
-     .input {
-       width: 100%;
-       height: 42px;
-       line-height: 28px;
-       padding: 0 1rem 0 2.5rem;
-       border: 2px solid transparent;
-       border-radius: 12px;
-       outline: none;
-       background-color: #f3f3f4;
-       color: #0d0c22;
-       font-size: 0.95rem;
-       transition: all 0.25s ease;
+      .input {
+        width: 100%;
+        height: 54px;
+        padding: 0 1.25rem 0 3rem;
+        border: 2px solid transparent;
+        border-radius: 50rem;
+        outline: none;
+        background-color: white;
+        color: $navy-dark;
+        font-size: 1rem;
+        box-shadow: 0 10px 30px rgba($navy-dark, 0.14);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
-       &::placeholder {
-         color: #9e9ea7;
-       }
+        &::placeholder {
+          color: $muted-text;
+        }
 
-       &:focus {
-         background-color: #eaeaea;
-       }
+        &:hover {
+          border-color: rgba($navy, 0.25);
+        }
 
-       &:hover {
-         outline: none;
-         border-color: $navy;
-         background-color: #ffffff;
-         box-shadow: 0 0 0 4px rgba($navy, 0.15);
-       }
-     }
+        &:focus {
+          border-color: $navy;
+          box-shadow: 0 10px 30px rgba($navy-dark, 0.14), 0 0 0 5px rgba($navy, 0.15);
+        }
+      }
 
-     &:focus-within .icon {
-       fill: $navy;
-     }
-   }
- }
+      &:focus-within .icon {
+        fill: $navy;
+      }
+    }
+  }
 
- .places-container {
-   display: flex;
-   flex-direction: column;
-   gap: 24px;
-   max-width: 1100px;
- }
+  .category-filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 
- .category-filter {
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   flex-wrap: wrap;
-   gap: 16px;
+    .filter-item {
+      cursor: pointer;
+      margin: 0;
 
-   .filter-item {
-     cursor: pointer;
-     margin: 0;
+      .filter-checkbox {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
 
-     .filter-checkbox {
-       display: none;
-     }
+      .label {
+        display: inline-block;
+        padding: 9px 18px;
+        border-radius: 50rem;
+        background-color: rgba(white, 0.75);
+        color: $navy-dark;
+        font-size: 0.92rem;
+        font-weight: 600;
+        border: 1.5px solid transparent;
+        transition: all 0.2s ease;
+        user-select: none;
+      }
 
-     .label {
-       display: inline-block;
-       padding: 8px 20px;
-       border-radius: 20px;
-       background-color: white;
-       color: $black;
-       font-size: 0.95rem;
-       font-weight: 600;
-       transition: all 0.25s ease;
-       user-select: none;
-     }
+      &:hover .label {
+        background-color: white;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba($navy-dark, 0.12);
+      }
 
-     &:hover .label {
-       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-       transform: translateY(-1px);
-     }
+      .filter-checkbox:checked ~ .label {
+        background-color: $navy;
+        color: white;
+        box-shadow: 0 6px 16px rgba($navy, 0.35);
+      }
 
-     .filter-checkbox:checked ~ .label {
-       background-color: $navy;
-       color: white;
-       box-shadow: 0 4px 12px rgba($navy, 0.3);
-     }
-   }
- }
-
- #map {
-   width: 100%;
-   height: 60vh;
-   min-height: 400px;
-   border-radius: 12px;
- }
+      .filter-checkbox:focus-visible ~ .label {
+        border-color: white;
+        outline: 3px solid $navy;
+      }
+    }
+  }
 }
 
-h2 {
-  text-align: center;
-  margin: 1rem 0 0.5rem;
-  color: $navy;
+.places-container {
+  max-width: 1100px;
+  margin: -4rem auto 0;
+  padding: 0 1rem;
+  position: relative;
+  z-index: 1;
+
+  .map-card {
+    padding: 6px;
+    background: white;
+    border-radius: 26px;
+    box-shadow: 0 20px 50px rgba($navy-dark, 0.18);
+  }
+
+  #map {
+    width: 100%;
+    height: 52vh;
+    min-height: 340px;
+    max-height: 560px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+}
+
+.places-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
 }

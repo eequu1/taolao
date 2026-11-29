@@ -1,142 +1,393 @@
+// Phrase cards (place page, review page, visit summary) and place cards (places list, map popups)
+
 .phrase-card {
- border: 3px solid $orange;
- border-radius: 12px;
- padding: 15px;
- margin-bottom: 12px;
- box-shadow: 0 2px 8px rgba(0,0,0,0.5);
- display: flex;
- justify-content: space-between;
- align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  margin-bottom: 12px;
+  padding: 16px 18px 16px 22px;
+  background: white;
+  border-radius: 18px;
+  border: 1px solid rgba($navy, 0.06);
+  box-shadow: $shadow-card;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  // Orange accent stripe
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(to bottom, $orange, $yellow);
+  }
+
+  .phrase-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 
   .japanese {
-    font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 3px;
-  }
-  .romaji{
-    font-size: 14px;
-    color: grey;
-    margin-bottom: 3px;
-  }
-  .english{
-    font-size: 14px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: $navy-dark;
+    line-height: 1.45;
+    margin-bottom: 2px;
   }
 
-  .play-btn {
-    color: $orange;
-    width: 34px;
-    font-size: 40px;
-    flex-shrink: 0;
+  .romaji {
+    font-size: 0.88rem;
+    color: $navy;
+    font-style: italic;
+    margin-bottom: 4px;
   }
 
-}
+  .english {
+    font-size: 0.9rem;
+    color: $muted-text;
+  }
 
-.backdrop{
- background-color: $orange;
- padding: 20px;
- flex-direction:column;
- justify-content: center;
- align-items: center;
-}
-
-.place-image {
- height: 200px;
- width: 100%;
- object-fit: cover;
- border-radius: 15px;
- margin-bottom: 15px;
-}
-
-.info {
- background-color: white;
- padding: 8px;
- border-radius: 25px;
-
-  h5{
-    background-color: $orange;
-    border-radius: 50;
+  .speaker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    padding: 2px 10px;
+    border-radius: 50rem;
+    background: rgba($orange, 0.14);
+    color: darken($orange, 28%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 }
 
-// Place card in /places page
+// Round play button
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: $orange;
+  color: white;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba($orange, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
-.place-card {
- background: white;
- color: $black;
- border: 3px solid $gray;
- border-radius: 18px;
- padding: 20px;
- margin: 12px 0;
- width: 100%;
+  &:hover {
+    transform: scale(1.08);
+    background: darken($orange, 4%);
+  }
 
- .place-card-info {
-   display: flex;
-   gap: 24px;
-   margin-bottom: 20px;
-   min-width: 0;
+  &:active {
+    transform: scale(0.95);
+  }
 
-
-   img {
-     width: 32%;
-     flex-shrink: 0;
-     aspect-ratio: 3 / 2;
-     object-fit: cover;
-     border-radius: 12px;
-   }
- }
-
- .place-details {
-   flex: 1;
-   min-width: 0;
-   overflow-wrap: break-word;
- }
-
- .place-badges {
-   display: flex;
-   flex-wrap: wrap;
-   gap: 8px;
-   margin: 6px 0;
- }
-
- .mission {
-   font-size: 1.2rem;
-   margin: 0;
- }
-
- .view-mission-btn {
-   width: 100%;
-   padding: 12px;
-   background: white;
-   color: $navy;
-   border: 2px solid $navy;
-   border-radius: 14px;
-   font-size: 1.3rem;
-   cursor: pointer;
-   transition: background-color 0.2s ease;
-
-   &:hover {
-     background-color: rgba($navy, 0.05);
-   }
- }
+  &:focus-visible {
+    outline: 3px solid $navy;
+    outline-offset: 3px;
+  }
 }
 
-// Starter conversation on the place page (places/_phrases)
+// Place hero (places#show): photo with the name and description over it
+.place-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 340px;
+  margin: 0 auto;
+  max-width: 1100px;
+  overflow: hidden;
+  background: $orange;
+
+  @media (min-width: 800px) {
+    margin-top: 1.25rem;
+    border-radius: 28px;
+    width: calc(100% - 2rem);
+    min-height: 400px;
+  }
+
+  .place-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .place-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba($navy-dark, 0.92) 0%, rgba($navy-dark, 0.55) 45%, rgba($navy-dark, 0) 75%);
+  }
+
+  .info {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 6rem 1.25rem 1.75rem;
+    color: white;
+
+    h1 {
+      color: white;
+      font-size: clamp(2rem, 6vw, 2.9rem);
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 12px rgba(black, 0.25);
+    }
+
+    p {
+      margin: 0;
+      color: rgba(white, 0.88);
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+  }
+}
+
+.place-show {
+  padding-top: 1.5rem;
+
+  .section-lead {
+    margin-top: -0.5rem;
+  }
+
+  .key-phrase:not(:empty) {
+    margin-bottom: 0.5rem;
+  }
+
+  .sticky-cta {
+    margin-top: 1rem;
+
+    form {
+      margin: 0;
+    }
+  }
+}
+
+// Starter conversation on the place page (places/_phrases), as a numbered timeline
 .place-phrases {
- .phrase-stage {
-   margin: 18px 0 8px;
-   font-weight: bold;
- }
+  counter-reset: stage;
 
- .speaker {
-   font-size: 12px;
-   text-transform: uppercase;
-   color: grey;
-   margin-bottom: 2px;
- }
+  .phrase-stage-group {
+    position: relative;
+    padding-left: 2.6rem;
+    margin-top: 1.75rem;
 
- // Lines staff say: lighter, so the traveller's own lines stand out
- .staff-line {
-   border-style: dashed;
-   box-shadow: none;
- }
+    // Timeline line
+    &::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 2.25rem;
+      bottom: 0;
+      width: 2px;
+      background: repeating-linear-gradient(to bottom, rgba($navy, 0.18) 0 6px, transparent 6px 12px);
+    }
+  }
+
+  .phrase-stage {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+  }
+
+  .stage-dot {
+    counter-increment: stage;
+    position: absolute;
+    left: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: $navy;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba($navy, 0.3);
+
+    &::after {
+      content: counter(stage);
+    }
+  }
+
+  // Lines staff say: lighter, so the traveller's own lines stand out
+  .staff-line {
+    background: rgba(white, 0.6);
+    border: 1.5px dashed rgba($navy, 0.2);
+    box-shadow: none;
+
+    &::before {
+      background: rgba($navy, 0.25);
+    }
+
+    .speaker {
+      background: rgba($navy, 0.08);
+      color: $navy;
+    }
+
+    .play-btn {
+      background: white;
+      color: $navy;
+      box-shadow: 0 0 0 1.5px rgba($navy, 0.2);
+    }
+  }
+}
+
+.loading-card {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(white, 0.7);
+  border: 1.5px dashed rgba($navy, 0.15);
+}
+
+// Place card in /places page (also the map's info window)
+.place-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  color: $black;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba($navy, 0.06);
+  box-shadow: $shadow-card;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-card-hover;
+
+    .place-card-media img {
+      transform: scale(1.05);
+    }
+  }
+
+  .place-card-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: rgba($orange, 0.2);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .badge.level {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 50rem;
+      background: rgba(white, 0.92);
+      backdrop-filter: blur(6px);
+      color: $navy;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba($navy-dark, 0.15);
+    }
+  }
+
+  .place-details {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 18px 4px;
+    overflow-wrap: break-word;
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+  }
+
+  .mission {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: $muted-text;
+    font-size: 0.95rem;
+
+    i {
+      color: $orange;
+    }
+  }
+
+  .view-mission-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 18px 18px;
+    padding: 11px;
+    border-radius: 50rem;
+    background: rgba($navy, 0.07);
+    color: $navy;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    i {
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      background: $navy;
+      color: white;
+
+      i {
+        transform: translateX(3px);
+      }
+    }
+  }
+}
+
+// Inside the Google Maps info window: compact, no outer chrome
+.gm-style .place-card {
+  width: 240px;
+  border: none;
+  box-shadow: none;
+  border-radius: 14px;
+
+  &:hover {
+    transform: none;
+  }
+
+  .place-details {
+    padding: 10px 4px 0;
+
+    h3 {
+      font-size: 1.05rem;
+    }
+  }
+
+  .view-mission-btn {
+    margin: 10px 0 4px;
+    padding: 8px;
+  }
 }

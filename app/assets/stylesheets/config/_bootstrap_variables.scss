@@ -19,10 +19,40 @@ $danger:     $red;
 $warning:    $orange;
 
 // Buttons & inputs' radius
-$border-radius-sm:            .0625rem;
-$border-radius:               .125rem;
-$border-radius-lg:            .25rem;
-$border-radius-xl:            .5rem;
-$border-radius-xxl:           1rem;
+$border-radius-sm:            .5rem;
+$border-radius:               .75rem;
+$border-radius-lg:            1rem;
+$border-radius-xl:            1.25rem;
+$border-radius-xxl:           1.75rem;
+$border-radius-pill:          50rem;
 
 // Override other variables below!
+$link-color:                  $navy;
+$link-hover-color:            $light-navy;
+
+$btn-font-weight:             600;
+$btn-padding-y:               .55rem;
+$btn-padding-x:               1.1rem;
+$btn-padding-y-lg:            .85rem;
+$btn-padding-x-lg:            1.5rem;
+$btn-focus-width:             .2rem;
+
+$input-padding-y:             .7rem;
+$input-padding-x:             1rem;
+$input-border-color:          rgba($navy, .15);
+$input-focus-border-color:    $navy;
+$input-focus-box-shadow:      0 0 0 .25rem rgba($navy, .15);
+
+$form-label-font-weight:      600;
+$form-check-input-checked-bg-color: $navy;
+$form-check-input-checked-border-color: $navy;
+
+$progress-height:             .6rem;
+$progress-border-radius:      50rem;
+
+$dropdown-border-color:       rgba($navy, .08);
+$dropdown-box-shadow:         0 12px 32px rgba($navy-dark, .14);
+$dropdown-link-active-bg:     $navy;
+$dropdown-padding-y:          .4rem;
+
+$alert-border-width:          0;

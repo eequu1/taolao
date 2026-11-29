@@ -1,4 +1,4 @@
-<div class="orange-session">
+<section class="places-hero">
  <%= form_with url: places_path, method: :get, class: "filter-form" do |f| %>
  <div class="search-bar">
    <div class="group">
@@ -36,20 +36,21 @@
    <% end %>
  </div>
  <% end %>
+</section>
 
- <div class="places-container">
-   <div id="map"
-     data-controller="google-maps"
-     data-google-maps-markers-value="<%= @markers.to_json %>"
-     data-google-maps-center-value="<%= (@center || {}).to_json %>"
-     style="width: 100%; height: 400px; border-radius: 14px;">
-   </div>
- </div>
+<div class="places-container">
+  <div class="map-card">
+    <div id="map"
+      data-controller="google-maps"
+      data-google-maps-markers-value="<%= @markers.to_json %>"
+      data-google-maps-center-value="<%= (@center || {}).to_json %>">
+    </div>
+  </div>
 </div>
 
-<h2>Locations</h2>
-<div class="container">
- <div class="row">
-   <%= render partial: "places/place_box", collection: @places, as: :place %>
- </div>
+<div class="places-list">
+  <h2 class="section-title">Locations</h2>
+  <div class="places-grid">
+    <%= render partial: "places/place_box", collection: @places, as: :place %>
+  </div>
 </div>

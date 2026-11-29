@@ -1,3 +1,4 @@
+// Home page call to action
 .navy-btn {
   display: inline-block;
   padding: 8px 20px;
@@ -24,15 +25,73 @@
   }
 }
 
-.ready-btn, .start-btn {
+// Big primary actions in the app ("Let's go!", "I'm ready!", auth forms)
+.btn-navy,
+.ready-btn,
+.start-btn {
   --bs-btn-bg: #{$navy};
+  --bs-btn-border-color: #{$navy};
   --bs-btn-color: white;
-  --bs-btn-hover-bg: #{darken($navy, 10%)};
+  --bs-btn-hover-bg: #{$light-navy};
+  --bs-btn-hover-border-color: #{$light-navy};
   --bs-btn-hover-color: white;
-  --bs-btn-active-bg: #{darken($navy, 15%)};
+  --bs-btn-active-bg: #{$navy-dark};
+  --bs-btn-active-border-color: #{$navy-dark};
   --bs-btn-active-color: white;
+  --bs-btn-disabled-bg: #{$navy};
+  --bs-btn-disabled-border-color: #{$navy};
+  --bs-btn-focus-shadow-rgb: 51, 72, 143;
   font-weight: 700;
-  border-radius: 8px;
-  padding: 12px;
-  margin-top: 24px;
+  border-radius: 50rem;
+  box-shadow: 0 8px 20px rgba($navy, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba($navy, 0.32);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.ready-btn,
+.start-btn {
+  width: 100%;
+  padding: 0.95rem 1.5rem;
+  font-size: 1.1rem;
+}
+
+// Orange actions across the app: pill shaped, with a little lift
+.app-page {
+  .btn-warning {
+    --bs-btn-color: #{$navy-dark};
+    --bs-btn-hover-color: #{$navy-dark};
+    --bs-btn-active-color: #{$navy-dark};
+    --bs-btn-hover-bg: #{lighten($orange, 5%)};
+    --bs-btn-hover-border-color: #{lighten($orange, 5%)};
+    font-weight: 700;
+    border-radius: 50rem;
+    box-shadow: 0 6px 16px rgba($orange, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba($orange, 0.4);
+    }
+  }
+
+  .btn-outline-warning {
+    --bs-btn-color: #{darken($orange, 22%)};
+    --bs-btn-hover-color: #{$navy-dark};
+    --bs-btn-active-color: #{$navy-dark};
+    font-weight: 700;
+    border-width: 2px;
+    border-radius: 50rem;
+  }
+
+  .btn-sm {
+    padding: 0.35rem 0.9rem;
+  }
 }

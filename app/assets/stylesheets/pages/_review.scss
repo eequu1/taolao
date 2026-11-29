@@ -1,28 +1,177 @@
-// Post-visit review form and summary (visits#review, visits#show)
+// Post-visit review (visits#review) and visit summary (visits#show once the visit is over)
+
+.review,
+.visit-summary {
+  padding-top: 1.75rem;
+
+  .page-title {
+    font-size: clamp(1.7rem, 5vw, 2.2rem);
+    margin-bottom: 1.25rem;
+  }
+}
 
 .review {
+  .review-card {
+    margin-bottom: 1.25rem;
+    padding: 1.5rem 1.25rem;
+    background: white;
+    border-radius: $card-radius;
+    border: 1px solid rgba($navy, 0.05);
+    box-shadow: $shadow-card;
+
+    @media (min-width: 600px) {
+      padding: 1.75rem;
+    }
+
+    > h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.2rem;
+      margin-bottom: 0.35rem;
+
+      i {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: rgba($orange, 0.15);
+        color: darken($orange, 18%);
+        font-size: 0.95rem;
+        flex-shrink: 0;
+      }
+    }
+
+    > p.small {
+      margin-bottom: 1rem;
+    }
+  }
+
+  // Once reviewed, the XP card is its own surface: no card around it
+  #rating:has(.xp-card) {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+
+  .rating-intro {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding: 0.7rem 1rem;
+    border-radius: 14px;
+    background: rgba($yellow, 0.25);
+    color: $navy-dark;
+    font-weight: 500;
+
+    i {
+      color: darken($orange, 10%);
+    }
+  }
+
+  legend {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $navy-dark;
+    margin-bottom: 0.75rem;
+  }
+
+  // 1–5 tap scale
+  .rating-options {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .rating-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 54px;
+    margin: 0;
+    border-radius: 16px;
+    border: 1.5px solid rgba($navy, 0.12);
+    background: $light-gray;
+    color: $navy-dark;
+    font-family: $headers-font;
+    font-size: 1.25rem;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.18s ease;
+
+    &:hover {
+      border-color: $orange;
+      background: white;
+      transform: translateY(-2px);
+    }
+  }
+
+  .btn-check:checked + .rating-option {
+    background: $orange;
+    border-color: $orange;
+    color: $navy-dark;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba($orange, 0.4);
+  }
+
+  .btn-check:focus-visible + .rating-option {
+    outline: 3px solid $navy;
+    outline-offset: 2px;
+  }
+
+  .rating-ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    color: $muted-text;
+  }
+
   // Tappable phrase cards: the hidden checkbox sits right before its label
   .phrase-choice {
     cursor: pointer;
     width: 100%;
+    box-shadow: none;
+    border: 1.5px solid rgba($navy, 0.1);
+
+    &::before {
+      background: rgba($navy, 0.12);
+      transition: background 0.2s ease;
+    }
+
+    &:hover {
+      border-color: rgba($orange, 0.6);
+    }
 
     .check-icon {
       font-size: 28px;
-      color: $light-gray;
+      color: rgba($navy, 0.12);
       flex-shrink: 0;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
   }
 
   .btn-check:checked + .phrase-choice {
-    background-color: lighten($yellow, 20%);
+    background-color: lighten($yellow, 24%);
+    border-color: $orange;
+
+    &::before {
+      background: linear-gradient(to bottom, $orange, $yellow);
+    }
 
     .check-icon {
       color: $orange;
+      transform: scale(1.1);
     }
   }
 
   .btn-check:focus-visible + .phrase-choice {
-    outline: 3px solid $blue;
+    outline: 3px solid $navy;
     outline-offset: -3px; // stays visible inside the scroll box
   }
 
@@ -34,52 +183,56 @@
     position: relative;
     max-height: 55vh;
     overflow-y: auto;
-    padding: 4px;
-    border: 1px solid $light-gray;
-    border-radius: 12px;
+    padding: 8px;
+    border-radius: 18px;
+    background: $light-gray;
+
+    .phrase-card:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .phrase-choice .speaker {
-    font-size: 12px;
-    text-transform: uppercase;
-    color: grey;
-    margin-bottom: 2px;
-  }
-}
-
-// XP card: on both the review page and the visit summary
-.review,
-.visit-summary {
-  .xp-card {
-    border: 3px solid $orange;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    background: rgba($navy, 0.08);
+    color: $navy;
   }
 
-  .xp-earned {
-    font-size: 40px;
-    font-weight: bold;
-    color: $orange;
-  }
-}
+  // Suggested staff phrases
+  .suggestion {
+    .added {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 50rem;
+      background: rgba($green, 0.15);
+      color: darken($green, 22%);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
 
-// Suggested staff phrases and the "what did you hear?" chat on the review page
-.review {
-  .suggestion .added {
-    font-weight: bold;
+    form {
+      margin: 0;
+    }
   }
 
+  // "What did you hear?" chat
   .chat-messages {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+
+    &:not(:empty) {
+      margin-bottom: 1rem;
+    }
   }
 
   .chat-bubble {
     max-width: 85%;
-    padding: 10px 14px;
-    border-radius: 16px;
+    padding: 11px 15px;
+    border-radius: 20px;
+    line-height: 1.5;
+    animation: bubble-in 0.3s ease both;
 
     p:last-child {
       margin-bottom: 0;
@@ -87,17 +240,211 @@
 
     &.from-user {
       align-self: flex-end;
-      background-color: $orange;
+      background-color: $navy;
       color: white;
+      border-bottom-right-radius: 6px;
     }
 
     &.from-assistant {
       align-self: flex-start;
       background-color: $light-gray;
+      color: $navy-dark;
+      border-bottom-left-radius: 6px;
     }
   }
 
   .saved-phrase {
     align-self: stretch;
+    animation: bubble-in 0.3s ease both;
+
+    .phrase-card {
+      margin-bottom: 0;
+    }
   }
+
+  .saved-phrase-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    color: darken($green, 22%);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .chat-input {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 6px 6px 6px 16px;
+    border-radius: 24px;
+    border: 1.5px solid rgba($navy, 0.15);
+    background: white;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus-within {
+      border-color: $navy;
+      box-shadow: 0 0 0 4px rgba($navy, 0.12);
+    }
+
+    .form-control {
+      flex: 1;
+      padding: 8px 0;
+      border: none;
+      box-shadow: none;
+      resize: none;
+      background: transparent;
+    }
+  }
+
+  .chat-send {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: $orange;
+    color: $navy-dark;
+    box-shadow: 0 6px 14px rgba($orange, 0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      transform: scale(1.06);
+    }
+
+    &:disabled {
+      opacity: 0.7;
+    }
+  }
+
+  // "Save my visit" / "Back to …", pinned to the bottom
+  .review-actions {
+    margin: 0.5rem -1rem 0;
+    padding-left: 1rem;
+    padding-right: 1rem;
+
+    .btn-lg {
+      padding: 0.95rem;
+      font-size: 1.1rem;
+    }
+  }
+
+  .review-saved {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $navy-dark;
+
+    i {
+      color: $orange !important;
+    }
+  }
+}
+
+// XP card and level-up banner: on both the review page and the visit summary
+.review,
+.visit-summary {
+  .level-up {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, $yellow, $orange);
+    color: $navy-dark;
+    font-family: $headers-font;
+    font-size: 1.35rem;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba($orange, 0.35);
+    animation: level-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  }
+
+  .xp-card {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 22px;
+    color: white;
+    background:
+      radial-gradient(circle at 100% 0%, rgba($orange, 0.22), transparent 55%),
+      linear-gradient(135deg, $navy, $navy-dark);
+    box-shadow: 0 16px 36px rgba($navy-dark, 0.28);
+  }
+
+  .xp-earned {
+    font-family: $headers-font;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: $orange;
+    animation: level-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  }
+
+  .xp-breakdown {
+    margin-top: 0.25rem;
+    font-size: 0.88rem;
+    color: rgba(white, 0.75);
+  }
+
+  .xp-level {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 1.25rem 0 0.5rem;
+
+    .small {
+      color: rgba(white, 0.75);
+    }
+  }
+
+  .progress {
+    background-color: rgba(white, 0.15);
+  }
+
+  .progress-bar {
+    background: linear-gradient(90deg, $yellow, $orange);
+    border-radius: 50rem;
+    transition: width 0.8s ease;
+  }
+}
+
+.visit-summary {
+  padding-bottom: 2rem;
+
+  .section-title {
+    font-size: 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .summary-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+
+    i {
+      font-size: 2rem;
+      color: $orange;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+  }
+}
+
+@keyframes level-pop {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: none; }
 }

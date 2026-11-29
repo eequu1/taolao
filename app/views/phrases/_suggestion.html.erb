@@ -6,7 +6,7 @@
     <div class="english"><%= suggestion[:english] %></div>
   </div>
   <% if added %>
-    <span class="added text-success flex-shrink-0"><i class="fa-solid fa-check"></i> Added</span>
+    <span class="added flex-shrink-0"><i class="fa-solid fa-check"></i> Added</span>
   <% else %>
     <%# data-turbo-frame="_top": the response is a Turbo Stream, not frame content %>
     <%= button_to visit_phrases_path(visit), class: "btn btn-sm btn-warning flex-shrink-0",

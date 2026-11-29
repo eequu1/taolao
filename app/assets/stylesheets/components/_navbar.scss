@@ -1,20 +1,129 @@
+// Sticky, translucent top bar shared by every page
 .navbar-lewagon {
-  justify-content: space-between;
-  background: white;
-}
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  min-height: $navbar-height;
+  padding: 0;
+  background: rgba(white, 0.82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba($navy, 0.08);
 
-.navbar-lewagon .navbar-collapse {
-  flex-grow: 0;
-}
+  .navbar-inner {
+    min-height: $navbar-height;
+    flex-wrap: nowrap;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 
-.navbar-lewagon .navbar-brand img {
-  width: 40px;
-}
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0;
+    color: $navy-dark;
+    font-family: $headers-font;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
 
-.navbar-brand p {
-  display: inline-block;
-}
+    p {
+      margin: 0;
+    }
 
-.navbar-brand span {
-  color: $navy;
+    span {
+      color: $navy;
+      background: linear-gradient(135deg, $navy, $orange);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    img {
+      order: -1;
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img {
+      transform: rotate(-8deg) scale(1.06);
+    }
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .avatar-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 3px 10px 3px 3px;
+    border-radius: 50rem;
+    border: 1px solid rgba($navy, 0.12);
+    background: white;
+    color: $navy;
+    font-size: 0.7rem;
+    text-decoration: none;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &[aria-expanded="true"] {
+      border-color: rgba($navy, 0.3);
+      box-shadow: 0 4px 14px rgba($navy, 0.14);
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+    }
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    margin-top: 0.5rem;
+    min-width: 11rem;
+    border-radius: 14px;
+    padding: 0.4rem;
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      font-weight: 600;
+      color: $navy-dark;
+
+      i {
+        color: $navy;
+        width: 1rem;
+      }
+
+      &:hover,
+      &:focus {
+        background: rgba($navy, 0.07);
+      }
+    }
+  }
+
+  .nav-login {
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 50rem;
+    background: $navy;
+    color: white !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba($navy, 0.25);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: $light-navy;
+      transform: translateY(-1px);
+    }
+  }
 }

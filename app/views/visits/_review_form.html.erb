@@ -7,7 +7,7 @@
                              low: "Very nervous", high: "Very confident" %>
 
   <fieldset class="mb-4">
-    <legend class="fs-5">Which phrases did you use?</legend>
+    <legend>Which phrases did you use?</legend>
     <p class="small text-muted">Your phrases and this place's key phrases. Tick any you said.</p>
     <%# Empty values so the keys are always sent, even with nothing ticked %>
     <%= hidden_field_tag "visit[used_phrase_ids][]", "" %>
