@@ -5,7 +5,7 @@
   <% end %>
   <div class="chat-input">
     <%= f.text_area :content, rows: 2, class: "form-control", maxlength: Message::MAX_LENGTH, required: true,
-                              placeholder: "e.g. The cashier held up a card and said something like 'pointo kaado'…" %>
+                              placeholder: "Describe it and we will work it out together." %>
     <%= f.button class: "chat-send", data: { turbo_submits_with: "…" } do %>
       <i class="fa-solid fa-paper-plane"></i><span class="visually-hidden">Send</span>
     <% end %>
