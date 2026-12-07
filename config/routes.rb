@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   devise_for :users
   root to: "pages#home"
 
+  # PWA (install the app on a phone): the manifest is app/views/pwa/manifest.json.erb
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+
   resources :places, only: [:index, :show] do
     member do
       post :speak
